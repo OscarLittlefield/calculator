@@ -17,20 +17,21 @@ submit the final CI run as a separate PDF or screenshot.
 ## 1. Starting point and Git review
 
 - Starting commit: 001962cfc2ad4e63eb5f0a9ae5d4291346597433
-- Reused lab files, tests and examples: [identify and acknowledge]
-- Feature branch and PR: [name, URL and saved PR file in evidence/]
-- Self-review: [what you checked in the diff and the outcome]
+- Reused lab files, tests and examples: calculator.py, test_calculator.py, run.sh, check.sh
+- Feature branch and PR: coursework, https://github.com/OscarLittlefield/calculator/pull/5, evidence/pr-coursework.png
+- Self-review: Existing lab tests remained unchanged, no secrets or temporary files were staged.
 
 ## 2. Test failure, diagnosis and fix
 
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: [R number, test file/function]
-- Expected result and actual failure: [your explanation]
-- Before/fix commits: [hashes]
+- Requirement and retained test: R1, R5, test_batch_calculator.py:test_process_calculation_add
+- Expected result and actual failure: Expected process_calculation("add", "4", "6") to return ("OK", 10, "").
+Before fix, it failed with NotImplementedError: Complete process_calculation for the coursework at batch_calculator.py:21 because process_calculation was unimplemented.
+- Before/fix commits: 86989735854b8cc7a1eac8b587d2b9cb2434cd43
 - Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: [URLs, matching commit hashes and saved files in evidence/]
+- Failing/passing CI runs: https://github.com/OscarLittlefield/calculator/actions/runs/47366546282
 - CI diagnosis: [event, runner, job, failed step and useful log message]
 - Cause and implementation fix: [explain what changed and why]
 
