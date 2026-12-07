@@ -15,6 +15,9 @@ def test_multiply():
 def test_circleArea():
 	assert CircleArea(-4) == "Error"
 
+def test_divide_zero():
+	assert divide(100,0) == "Error"
+
 def test_divide_uneven():
 	# Arrange
 	a, b = 5, 2
