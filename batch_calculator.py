@@ -9,16 +9,19 @@ from calculator import add, subtract, multiply, divide
 def validate(text):
     if text == "":
         return None
+    
     try:
         intvalue = int(text)
         return intvalue
     except ValueError:
         pass
+    
     try:
         floatvalue = float(text)
+        return floatvalue
     except ValueError:
-        return None
-    return floatvalue
+        pass
+    return None
 
 def process_calculation(operation, a_text, b_text):
     """Return (status, result, error_code) for one calculation.

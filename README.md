@@ -1,8 +1,15 @@
 ## Calculator
-An SCCM4910 DevOps Python calculator supporting interactive use and batch processing from CSV files
+A Python 3 calculator used from the Terminal, built step by step in SCCM4910.
 
-## Acceptance Criteria
-Support add, subtract, multiply, division using the existing functions.
-Handle errors without the program crashing.
+## What it will do
+Add, subtract, multiply and divide two numbers; display the result.
 
-Builds from the existing calculator.py
+## How to run it
+Run: ~/h-drive/calculator/run.sh Enter the first number, operator (+ - * /), then second number. The program prints Result: followed by the answer.
+
+## How to test it
+Run: ~/h-drive/calculator/check.sh
+
+## Acceptance criteria of the batch calculator
+Operation must be add, subtract, multiply, or divide.
+Checks errors in the order of: UNKNOWN_OPERATION, INVALID NUMBER, DIVISION BY ZERO.

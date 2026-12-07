@@ -26,14 +26,19 @@ submit the final CI run as a separate PDF or screenshot.
 Plan this before fixing the chosen missing requirement or defect. An initially
 missing feature is acceptable; retain the test in the final suite.
 
-- Requirement and retained test: R1, R5, test_batch_calculator.py:test_process_calculation_add
-- Expected result and actual failure: Expected process_calculation("add", "4", "6") to return ("OK", 10, "").
-Before fix, it failed with NotImplementedError: Complete process_calculation for the coursework at batch_calculator.py:21 because process_calculation was unimplemented.
-- Before/fix commits: 86989735854b8cc7a1eac8b587d2b9cb2434cd43
-- Failing/passing local runs: [commands, outcomes and saved log paths]
-- Failing/passing CI runs: https://github.com/OscarLittlefield/calculator/actions/runs/47366546282
-- CI diagnosis: [event, runner, job, failed step and useful log message]
-- Cause and implementation fix: [explain what changed and why]
+- Requirement and retained test: R1, R5, test_calculator:test_divide_zero
+- Expected result and actual failure: Should return "Error" but instead fails due to lack of division by zero detection
+- Before/fix commits: 
+f1a0ae539fa2b565be3060fa45d9b9a939a153dd
+6e78c6d1f6cab129517d1f551bb204d7ce084e39
+- Failing/passing local runs: 
+python3 -m pytest -v > evidence/local-before.txt 2>&1
+python3 -m pytest -v > evidence/local-after.txt 2>&1
+- Failing/passing CI runs: 
+ci-failure.png
+ci-pass.png
+- CI diagnosis: Triggered by push on coursework
+- Cause and implementation fix: Added non-working division by zero check, then fixed by checking if second arguement is 0
 
 ## 3. Repeatable checks and local hook
 
