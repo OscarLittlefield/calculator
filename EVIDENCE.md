@@ -42,11 +42,14 @@ ci-pass.png
 
 ## 3. Repeatable checks and local hook
 
-- Common check script: [path and invocation used locally and in CI]
-- Prerequisites and hook installation: [commands or README reference]
-- Blocked commit attempt: [short transcript, base commit and working-tree state]
-- Permitted commit after the fix: [short transcript and resulting hash]
-- Hook limitations and independent CI checks: [your explanation]
+- Common check script: 
+./check.sh
+- Prerequisites and hook installation: Requires python3 and pytest to be installed
+- Blocked commit attempt: evidence/hook-fail.txt
+- Permitted commit after the fix: evidence/hook-pass.txt,  3b33ab717c4b4c0c62cec3f9548f4697c0ebf279
+- Hook limitations and independent CI checks:
+Not shared with clones as its not tracked by git so contributors don't automatically get the hook.
+Independent CI checks are important because it means someone without a hook is still stopped.
 
 The hook may use the same failure case as section 2 or another case. A blocked
 commit attempt has no new commit hash; identify its base commit and changes.
