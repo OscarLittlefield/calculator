@@ -57,10 +57,20 @@ commit attempt has no new commit hash; identify its base commit and changes.
 ## 4. Native and container batch runs
 
 - Native normal/mixed runs: [commands and saved output/diagnostic paths]
-- Container build/run commands and image tag: [README reference or commands]
+python3 batch_runner.py data/normal.csv results.csv
+resultNormal.csv
+resultMixed.csv
+- Container build/run commands and image tag:
+docker build -t batch-calculator:v1 .
+docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/results:/app/results" batch-calculator:v1 data/normal.csv results/normal-results.csv
 - Input/output transfer: [how files enter and leave the container]
+Files give to docker through bind mounts meaning you can access without manually typing it. Output directory is mounted so that the docker can output to the file system.
 - Mixed-run interpretation: [summary, one error and later successful records]
+evidence/docker-with-errors.png
+evidence/docker-working.png
 - Python version and Docker environment: [what you used]
+python 3.12-slim
+podman 4.9.3
 
 ## 5. Container checks in CI during development
 
