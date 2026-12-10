@@ -1,5 +1,5 @@
 from batch_calculator import process_calculation, validate
-
+import pytest
 
 def test_validate_types():
     assert validate("10") == 10
@@ -42,3 +42,13 @@ def test_process_calculation_division_by_zero():
 def test_process_calculation_error_order():
     assert process_calculation("power", "bad", "0") == ("ERROR", "", "UNKNOWN_OPERATION")
     assert process_calculation("divide", "bad", "0") == ("ERROR", "", "INVALID_NUMBER")
+
+@pytest.mark.parametrize("operation, a, b, expected", [
+    ("divide", "4", "2", 2),
+    ("add", "5", "2", 7),
+    ("subtract", "5", "9", -4),
+    ("multiply", "2", "6", 12),
+])
+
+def test_smoke(operation, a, b, expected):
+    assert process_calculation(operation, a, b)[1] == expected

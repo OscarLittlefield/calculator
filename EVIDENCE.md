@@ -56,28 +56,37 @@ commit attempt has no new commit hash; identify its base commit and changes.
 
 ## 4. Native and container batch runs
 
-- Native normal/mixed runs: [commands and saved output/diagnostic paths]
+- Native normal/mixed runs:
 python3 batch_runner.py data/normal.csv results.csv
 resultNormal.csv
 resultMixed.csv
 - Container build/run commands and image tag:
 docker build -t batch-calculator:v1 .
 docker run --rm -v "$(pwd)/data:/app/data" -v "$(pwd)/results:/app/results" batch-calculator:v1 data/normal.csv results/normal-results.csv
-- Input/output transfer: [how files enter and leave the container]
+- Input/output transfer:
 Files give to docker through bind mounts meaning you can access without manually typing it. Output directory is mounted so that the docker can output to the file system.
-- Mixed-run interpretation: [summary, one error and later successful records]
+- Mixed-run interpretation:
 evidence/docker-with-errors.png
 evidence/docker-working.png
-- Python version and Docker environment: [what you used]
+- Python version and Docker environment:
 python 3.12-slim
 podman 4.9.3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
+- Checked-out source commit and CI run:
+bcf0b54ef52c2ce54ec647edd015341090a8c006
+evidence/docker-commit.png
+- Test gate, image build and smoke-test outcomes:
+evidence/smoke-pass.png
+Adjusted docker to include pytest and test files.
+build: docker build -t calculator .
+run image: docker run --rm --entrypoint pytest calculator -v
+Running image with smoke_test: evidence/smoke-docker.png
 - Smoke fixture and expected-output check: [paths and what is asserted]
+
 - Failure handling: [why failed tests stop the build and wrong output fails CI]
+
 
 ## 6. Reproduction notes
 
