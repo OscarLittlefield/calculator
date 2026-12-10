@@ -92,10 +92,25 @@ evidence/docker-tests-image.png
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: [commit]
+- Checkout tested during development:
+446165506d68fbbed766ca90c1e7cfd150b9c10e
 
-- Documented setup and commands tried: [README reference]
-- Outcome and any limitations: [your results]
+- Documented setup and commands tried:
+Dependencies: python3 -m pip install -r requirements-dev.txt
+Tests: python3 -m pytest -v
+Build docker: docker build -t calculator .
+Run app in docker: docker run --rm calculator
+Run tests in docker: docker run --rm --entrypoint pytest calculator -v
+README found in same directory as this.
+
+- Outcome and any limitations:
+Application passes tests locally on python and on a docker.
+Automated tests check the calculator's functions input validation and errors.
+
+Docker image is built and runs, and the GitHub CI workflow also runs both the docker and python tests automatically when changes are pushed.
+
+Limitations of the program include: python, docker, and other dependencies are needed to be installed. Docker requires internet when downloading the image.
+
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
