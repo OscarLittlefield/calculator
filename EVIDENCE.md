@@ -83,14 +83,17 @@ Adjusted docker to include pytest and test files.
 build: docker build -t calculator .
 run image: docker run --rm --entrypoint pytest calculator -v
 Running image with smoke_test: evidence/smoke-docker.png
-- Smoke fixture and expected-output check: [paths and what is asserted]
-
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
-
+- Smoke fixture and expected-output check:
+Smoke tests use pytest to check multiple of the calculator functions at the same time.
+process_calculation is called with a variety of different inputs and he results are then validated
+- Failure handling:
+Added failure condition to the docker file to stop image creation if a failure occurs
+evidence/docker-tests-image.png
 
 ## 6. Reproduction notes
 
 - Checkout tested during development: [commit]
+
 - Documented setup and commands tried: [README reference]
 - Outcome and any limitations: [your results]
 
