@@ -52,7 +52,7 @@ jobs:
 
       # Upload checksums last . The watcher waits until all assets exist and match .
       - name : Add artefacts to the existing release
-        uses : softprops / action -gh - release@v3
+        uses : softprops / action -gh -release@v3
         with :
           tag_name : $ {{ env.VERSION }}
           files : |
