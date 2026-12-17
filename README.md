@@ -35,3 +35,6 @@ docker run --rm --entrypoint pytest calculator -v
 
 ## Dependencies
 python3 -m pip install -r requirements-dev.txt
+
+## AI usage
+AI was not used.
